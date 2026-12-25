@@ -1,11 +1,11 @@
 /* Store screenshots 1280x800 with clean demo data */
 const { chromium } = require('playwright-core');
-const EXT = process.env.HOME + '/workspace/linkbasa-extension';
+const EXT = process.env.HOME + '/workspace/boardloft-extension';
 const OUT = EXT + '/publish-pack/screenshots';
 require('fs').mkdirSync(OUT, { recursive: true });
 
 (async () => {
-  const ctx = await chromium.launchPersistentContext('/tmp/linkbasa-shots/profile-' + Date.now(), {
+  const ctx = await chromium.launchPersistentContext('/tmp/boardloft-shots/profile-' + Date.now(), {
     executablePath: process.env.HOME + '/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome',
     headless: true,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-sandbox'],
@@ -17,7 +17,7 @@ require('fs').mkdirSync(OUT, { recursive: true });
   await page.goto(`chrome-extension://${extId}/newtab.html`);
   await page.waitForSelector('.board');
   await page.evaluate(async () => {
-    const C = window.__linkbasa.core;
+    const C = window.__boardloft.core;
     const s = C.defaultState();
     s.settings.onboarded = true;
     s.pages[0].boards.push(C.board('AI & Design', '#8b5cf6', [
@@ -26,16 +26,16 @@ require('fs').mkdirSync(OUT, { recursive: true });
       C.link('Figma', 'https://www.figma.com'),
       C.link('Canva', 'https://www.canva.com')
     ]));
-    s.pages[0].boards.push(C.board('Developer Hub', '#3b82f6', [
-      C.link('MDN Web Docs', 'https://developer.mozilla.org'),
-      C.link('Stack Overflow', 'https://stackoverflow.com'),
-      C.link('Cloudflare', 'https://dash.cloudflare.com')
+    s.pages[0].boards.push(C.board('Reading', '#f97316', [
+      C.link('Wikipedia', 'https://www.wikipedia.org'),
+      C.link('BBC News', 'https://www.bbc.com/news'),
+      C.link('Medium', 'https://medium.com')
     ]));
-    s.pages[0].boards.push(C.board('Client Projects', '#ef4444', [
-      C.link('Client A — Website', 'https://example.com', 'delivery Friday', ['client']),
-      C.link('Client B — Dashboard', 'https://example.org', '', ['client'])
+    s.pages[0].boards.push(C.board('Private Projects', '#ef4444', [
+      C.link('Project Alpha — Website', 'https://example.com', 'delivery Friday', ['project']),
+      C.link('Project Beta — Dashboard', 'https://example.org', '', ['project'])
     ], true));
-    await window.__linkbasa.setState(s);
+    await window.__boardloft.setState(s);
   });
   await page.waitForTimeout(600);
   await page.screenshot({ path: OUT + '/01-newtab-dark.png' });
@@ -54,16 +54,12 @@ require('fs').mkdirSync(OUT, { recursive: true });
   await page.screenshot({ path: OUT + '/03-privacy-blur.png' });
   await page.click('#btnPrivacy');
 
-  // light + bangla
+  // light theme
   await page.click('#btnTheme');
   await page.waitForTimeout(400);
   await page.screenshot({ path: OUT + '/04-light-theme.png' });
-  await page.click('#btnLang');
-  await page.waitForTimeout(400);
-  await page.screenshot({ path: OUT + '/05-bangla-ui.png' });
 
-  // popup shot on dark
-  await page.click('#btnLang');
+  // popup / quick-save shot on dark (store screenshot 05)
   await page.click('#btnTheme');
   await page.waitForTimeout(300);
   const popup = await ctx.newPage();
@@ -75,9 +71,10 @@ require('fs').mkdirSync(OUT, { recursive: true });
     document.body.style.margin = '60px auto';
     document.body.style.borderRadius = '20px';
     document.documentElement.style.background = 'linear-gradient(160deg,#0b1226,#14213d)';
-    window.__linkbasaPopup.setTab({ title: 'How to grow on YouTube — Creator Guide', url: 'https://www.youtube.com/watch?v=example' });
+    window.__boardloftPopup.setTab({ title: 'How to grow on YouTube — Creator Guide', url: 'https://www.youtube.com/watch?v=example' });
   });
   await popup.waitForTimeout(400);
+  await popup.screenshot({ path: OUT + '/05-popup-quick-save.png' });
   await popup.screenshot({ path: EXT + '/screenshots/popup-store.png' });
 
   await ctx.close();

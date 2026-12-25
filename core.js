@@ -1,8 +1,9 @@
-/* LinkBasa core — shared by new tab, popup, options and background worker.
+/* BoardLoft core — shared by new tab, popup, options and background worker.
    All data lives in chrome.storage.local. No network, no account. */
 (function (global) {
   'use strict';
-  var STORAGE_KEY = 'linkbasa_state_v1';
+  var STORAGE_KEY = 'boardloft_state_v1';
+  var LEGACY_STORAGE_KEY = 'linkbasa_state_v1'; /* pre-rebrand installs */
   var BOARD_COLORS = ['#f59e0b', '#10b981', '#3b82f6', '#ec4899', '#8b5cf6', '#ef4444', '#14b8a6', '#f97316'];
 
   function uid() {
@@ -26,21 +27,24 @@
           board('Daily', '#f59e0b', [
             link('YouTube', 'https://www.youtube.com'),
             link('Gmail', 'https://mail.google.com'),
-            link('GitHub', 'https://github.com'),
-            link('Google Drive', 'https://drive.google.com')
+            link('Google Drive', 'https://drive.google.com'),
+            link('Google Calendar', 'https://calendar.google.com')
           ]),
-          board('My Sites', '#10b981', [
-            link('Moinul Studio', 'https://moinul-studio.pages.dev'),
-            link('CubeSolve', 'https://cubesolve-01p.pages.dev'),
-            link('StranMeet', 'https://stranmeet.pages.dev'),
-            link('GolpoReel', 'https://golporeel.pages.dev')
+          board('Work', '#10b981', [
+            link('Notion', 'https://www.notion.so'),
+            link('Slack', 'https://slack.com'),
+            link('Trello', 'https://trello.com'),
+            link('Zoom', 'https://zoom.us')
           ]),
           board('Watch Later', '#ec4899', [
             link('YouTube Watch Later', 'https://www.youtube.com/playlist?list=WL')
           ])
         ]),
         page('Work', [
-          board('Client Links', '#3b82f6', []),
+          board('Projects', '#3b82f6', [
+            link('Asana', 'https://asana.com'),
+            link('Google Docs', 'https://docs.google.com')
+          ]),
           board('Tools', '#8b5cf6', [
             link('Canva', 'https://www.canva.com'),
             link('ChatGPT', 'https://chatgpt.com')
@@ -48,8 +52,16 @@
           board('Private', '#ef4444', [], true)
         ]),
         page('Learning', [
-          board('Courses', '#14b8a6', []),
-          board('Reading', '#f97316', [])
+          board('Developer Hub', '#14b8a6', [
+            link('GitHub', 'https://github.com'),
+            link('MDN Web Docs', 'https://developer.mozilla.org'),
+            link('Stack Overflow', 'https://stackoverflow.com')
+          ]),
+          board('Reading', '#f97316', [
+            link('Wikipedia', 'https://www.wikipedia.org'),
+            link('BBC News', 'https://www.bbc.com/news'),
+            link('Medium', 'https://medium.com')
+          ])
         ])
       ],
       trash: [],
@@ -100,13 +112,13 @@
   function loadState() {
     if (hasChromeStorage()) {
       return new Promise(function (resolve) {
-        chrome.storage.local.get([STORAGE_KEY], function (res) {
-          resolve(normalizeState(res && res[STORAGE_KEY]));
+        chrome.storage.local.get([STORAGE_KEY, LEGACY_STORAGE_KEY], function (res) {
+          resolve(normalizeState(res && (res[STORAGE_KEY] || res[LEGACY_STORAGE_KEY])));
         });
       });
     }
     try {
-      var raw = global.localStorage && global.localStorage.getItem(STORAGE_KEY);
+      var raw = global.localStorage && (global.localStorage.getItem(STORAGE_KEY) || global.localStorage.getItem(LEGACY_STORAGE_KEY));
       return Promise.resolve(normalizeState(raw ? JSON.parse(raw) : null));
     } catch (e) { return Promise.resolve(defaultState()); }
   }
@@ -340,12 +352,12 @@
     return { added: added, skipped: skipped, boards: clean.length };
   }
   function exportJson(state) {
-    return JSON.stringify({ app: 'LinkBasa', exportedAt: new Date().toISOString(), state: state }, null, 2);
+    return JSON.stringify({ app: 'BoardLoft', exportedAt: new Date().toISOString(), state: state }, null, 2);
   }
   function parseBackupJson(text) {
     var data = JSON.parse(text);
     var raw = data && data.state ? data.state : data;
-    if (!raw || !Array.isArray(raw.pages)) throw new Error('Not a LinkBasa backup file');
+    if (!raw || !Array.isArray(raw.pages)) throw new Error('Not a BoardLoft backup file');
     return normalizeState(raw);
   }
   function countLinks(state) {
@@ -353,7 +365,7 @@
   }
 
   var api = {
-    STORAGE_KEY: STORAGE_KEY, BOARD_COLORS: BOARD_COLORS,
+    STORAGE_KEY: STORAGE_KEY, LEGACY_STORAGE_KEY: LEGACY_STORAGE_KEY, BOARD_COLORS: BOARD_COLORS,
     uid: uid, link: link, board: board, page: page,
     defaultState: defaultState, normalizeState: normalizeState,
     loadState: loadState, saveState: saveState,
@@ -367,6 +379,6 @@
     boardsFromBookmarkTree: boardsFromBookmarkTree, importBoards: importBoards,
     exportJson: exportJson, parseBackupJson: parseBackupJson, countLinks: countLinks
   };
-  global.LinkBasaCore = api;
+  global.BoardLoftCore = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof self !== 'undefined' ? self : this);

@@ -1,8 +1,8 @@
-/* LinkBasa popup — quick save current page / all tabs */
+/* BoardLoft popup — quick save current page / all tabs */
 (function () {
   'use strict';
-  var C = window.LinkBasaCore;
-  var I = window.LinkBasaI18n;
+  var C = window.BoardLoftCore;
+  var I = window.BoardLoftI18n;
   var state = null;
   var currentTab = null;
 
@@ -13,7 +13,7 @@
   function render() {
     document.body.classList.toggle('light', state.settings.theme === 'light');
     $('tagline').textContent = t('tagline');
-    $('btnLang').textContent = state.settings.lang === 'bn' ? 'EN' : 'বাংলা';
+    $('btnLang').textContent = state.settings.lang === 'bn' ? '🌐 বাংলা' : '🌐 EN';
     $('lblTitle').textContent = t('linkTitle');
     $('lblBoard').textContent = t('chooseBoard');
     $('lblTags').textContent = t('linkTags');
@@ -98,7 +98,7 @@
       C.saveState(state); render();
     };
     /* Test hook */
-    window.__linkbasaPopup = {
+    window.__boardloftPopup = {
       getState: function () { return state; },
       saveCurrent: saveCurrent,
       saveAllTabs: saveAllTabs,

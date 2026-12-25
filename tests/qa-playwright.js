@@ -1,8 +1,8 @@
-/* LinkBasa headless QA: NODE_PATH=/tmp/golpoqa/node_modules node tests/qa-playwright.js */
+/* BoardLoft headless QA: NODE_PATH=/tmp/golpoqa/node_modules node tests/qa-playwright.js */
 const { chromium } = require('playwright-core');
 const http = require('http');
 const fs = require('fs');
-const EXT = process.env.HOME + '/workspace/linkbasa-extension';
+const EXT = process.env.HOME + '/workspace/boardloft-extension';
 const SHOTS = EXT + '/screenshots';
 fs.mkdirSync(SHOTS, { recursive: true });
 const results = [];
@@ -16,7 +16,7 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
   await new Promise(r => server.listen(0, '127.0.0.1', r));
   const port = server.address().port;
 
-  const ctx = await chromium.launchPersistentContext('/tmp/linkbasa-test/profile-' + Date.now(), {
+  const ctx = await chromium.launchPersistentContext('/tmp/boardloft-test/profile-' + Date.now(), {
     executablePath: process.env.HOME + '/.cache/ms-playwright/chromium-1260/chrome-linux64/chrome',
     headless: true,
     args: [`--disable-extensions-except=${EXT}`, `--load-extension=${EXT}`, '--no-sandbox'],
@@ -140,8 +140,8 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
 
   // import HTML/TXT/JSON + export via core in page context (same code paths as file inputs)
   const importOk = await page.evaluate(() => {
-    const C = window.__linkbasa.core;
-    const s = window.__linkbasa.getState();
+    const C = window.__boardloft.core;
+    const s = window.__boardloft.getState();
     const html = '<DT><H3>Imp</H3><DL><DT><A HREF="https://imp.example.com/">Imported One</A></DL>';
     const r1 = C.importBoards(s, C.parseBookmarkHtml(html), 'Imported', true);
     const txt = C.parseTxtUrls('https://txt.example.com\nTwo | two.example.com');
@@ -151,7 +151,7 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
     return r1.added === 1 && r2.added === 2 && C.countLinks(back) === C.countLinks(s);
   });
   check('import HTML + TXT + JSON round-trip', importOk);
-  await page.evaluate(() => window.__linkbasa.render());
+  await page.evaluate(() => window.__boardloft.render());
 
   // theme + language toggle persist
   await page.click('#btnTheme');
@@ -162,7 +162,6 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
   await page.waitForTimeout(300);
   const bnOk = await page.evaluate(() => document.getElementById('btnAddBoard').innerText.includes('বোর্ড'));
   check('Bangla UI toggle', bnOk);
-  await page.screenshot({ path: SHOTS + '/newtab-bangla.png' });
   await page.reload();
   await page.waitForSelector('.board');
   const persisted = await page.evaluate(() =>
@@ -190,12 +189,12 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
   await popup.goto(`chrome-extension://${extId}/popup.html`);
   await popup.waitForSelector('#fBoard option', { state: 'attached' });
   check('popup board picker grouped', (await popup.locator('#fBoard optgroup').count()) >= 3);
-  await popup.evaluate(() => window.__linkbasaPopup.setTab({ title: 'Mock Saved Page', url: 'https://mock.example.com/page' }));
+  await popup.evaluate(() => window.__boardloftPopup.setTab({ title: 'Mock Saved Page', url: 'https://mock.example.com/page' }));
   await popup.click('#btnSave');
   await popup.waitForFunction(() => document.getElementById('status').innerText.includes('✓'));
   check('popup quick-save works', true);
   await popup.screenshot({ path: SHOTS + '/popup.png' });
-  const addedAll = await popup.evaluate(() => window.__linkbasaPopup.saveAllTabs());
+  const addedAll = await popup.evaluate(() => window.__boardloftPopup.saveAllTabs());
   check('save all open tabs works', addedAll >= 2, 'added=' + addedAll);
 
   // saved links visible in workspace after storage sync
@@ -203,8 +202,8 @@ const check = (name, ok, extra = '') => { results.push([name, !!ok]); console.lo
   await page.reload();
   await page.waitForSelector('.board');
   const synced = await page.evaluate(() => {
-    const s = window.__linkbasa.getState();
-    const all = window.__linkbasa.core.allBoards(s).flatMap(e => e.board.links.map(l => l.title));
+    const s = window.__boardloft.getState();
+    const all = window.__boardloft.core.allBoards(s).flatMap(e => e.board.links.map(l => l.title));
     return all.includes('Mock Saved Page') && all.some(t => t.includes('Test Page'));
   });
   check('popup saves land in workspace storage', synced);

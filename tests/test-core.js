@@ -1,4 +1,4 @@
-/* LinkBasa core unit tests: node tests/test-core.js */
+/* BoardLoft core unit tests: node tests/test-core.js */
 const C = require('../core.js');
 let pass = 0, fail = 0;
 function check(name, ok) {

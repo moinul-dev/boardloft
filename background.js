@@ -1,6 +1,6 @@
-/* LinkBasa background worker: quick-save command + context menus. */
+/* BoardLoft background worker: quick-save command + context menus. */
 importScripts('core.js');
-var C = self.LinkBasaCore;
+var C = self.BoardLoftCore;
 
 function badge(text, color) {
   chrome.action.setBadgeText({ text: text });
@@ -30,19 +30,19 @@ chrome.commands.onCommand.addListener(function (command) {
 function rebuildMenus() {
   chrome.contextMenus.removeAll(function () {
     chrome.contextMenus.create({
-      id: 'linkbasa-save-page', title: 'Save page to LinkBasa', contexts: ['page']
+      id: 'boardloft-save-page', title: 'Save page to BoardLoft', contexts: ['page']
     });
     chrome.contextMenus.create({
-      id: 'linkbasa-save-link', title: 'Save link to LinkBasa', contexts: ['link']
+      id: 'boardloft-save-link', title: 'Save link to BoardLoft', contexts: ['link']
     });
     chrome.contextMenus.create({
-      id: 'linkbasa-save-to', title: 'Save page to board…', contexts: ['page']
+      id: 'boardloft-save-to', title: 'Save page to board…', contexts: ['page']
     });
     C.loadState().then(function (state) {
       C.allBoards(state).slice(0, 24).forEach(function (e) {
         chrome.contextMenus.create({
-          id: 'linkbasa-board-' + e.board.id,
-          parentId: 'linkbasa-save-to',
+          id: 'boardloft-board-' + e.board.id,
+          parentId: 'boardloft-save-to',
           title: e.page.name + ' / ' + e.board.name,
           contexts: ['page']
         });
@@ -58,11 +58,11 @@ chrome.storage.onChanged.addListener(function (changes, area) {
 });
 
 chrome.contextMenus.onClicked.addListener(function (info, tab) {
-  if (info.menuItemId === 'linkbasa-save-page') {
+  if (info.menuItemId === 'boardloft-save-page') {
     saveTab(tab, null);
-  } else if (info.menuItemId === 'linkbasa-save-link' && info.linkUrl) {
+  } else if (info.menuItemId === 'boardloft-save-link' && info.linkUrl) {
     saveTab({ title: info.selectionText || C.domainOf(info.linkUrl), url: info.linkUrl }, null);
-  } else if (String(info.menuItemId).indexOf('linkbasa-board-') === 0) {
-    saveTab(tab, String(info.menuItemId).replace('linkbasa-board-', ''));
+  } else if (String(info.menuItemId).indexOf('boardloft-board-') === 0) {
+    saveTab(tab, String(info.menuItemId).replace('boardloft-board-', ''));
   }
 });

@@ -1,9 +1,9 @@
-/* LinkBasa UI strings — English / বাংলা */
+/* BoardLoft UI strings — English / বাংলা */
 (function (global) {
   'use strict';
   var STRINGS = {
     en: {
-      tagline: 'Your links, beautifully at home.',
+      tagline: 'Your links, beautifully organized.',
       searchPlaceholder: 'Search links…  ( press / )',
       exact: 'Exact', scopeAll: 'All pages', scopePage: 'This page', scopeTitle: 'Titles', scopeUrl: 'URLs',
       webSearchPlaceholder: 'Search the web…',
@@ -36,8 +36,8 @@
       deletePageConfirm: 'Delete this page and all its boards? They go to Trash.',
       deleteBoardConfirm: 'Delete this board? It goes to Trash.',
       lastPage: 'You need at least one page.',
-      incognitoFailed: 'Could not open Incognito. Allow LinkBasa in incognito: chrome://extensions → LinkBasa → Details → “Allow in Incognito”.',
-      onboarding: 'Welcome to LinkBasa! Drag links between boards, press / to search, and save any page with Ctrl+Shift+Y.',
+      incognitoFailed: 'Could not open Incognito. Allow BoardLoft in incognito: chrome://extensions → BoardLoft → Details → “Allow in Incognito”.',
+      onboarding: 'Welcome to BoardLoft! Drag links between boards, press / to search, and save any page with Ctrl+Shift+Y.',
       gotIt: 'Got it',
       goodMorning: 'Good morning', goodAfternoon: 'Good afternoon', goodEvening: 'Good evening', goodNight: 'Good night',
       saveThisPage: 'Save this page', saveAllTabs: 'Save all open tabs',
@@ -84,8 +84,8 @@
       deletePageConfirm: 'এই পেজ ও এর সব বোর্ড মুছবেন? ট্র্যাশে যাবে।',
       deleteBoardConfirm: 'এই বোর্ড মুছবেন? ট্র্যাশে যাবে।',
       lastPage: 'কমপক্ষে একটি পেজ থাকতে হবে।',
-      incognitoFailed: 'Incognito খোলা যায়নি। chrome://extensions → LinkBasa → Details → “Allow in Incognito” চালু করুন।',
-      onboarding: 'LinkBasa-তে স্বাগতম! লিংক ড্র্যাগ করে বোর্ড বদলান, / চেপে খুঁজুন, আর Ctrl+Shift+Y দিয়ে যেকোনো পেজ সেভ করুন।',
+      incognitoFailed: 'Incognito খোলা যায়নি। chrome://extensions → BoardLoft → Details → “Allow in Incognito” চালু করুন।',
+      onboarding: 'BoardLoft-তে স্বাগতম! লিংক ড্র্যাগ করে বোর্ড বদলান, / চেপে খুঁজুন, আর Ctrl+Shift+Y দিয়ে যেকোনো পেজ সেভ করুন।',
       gotIt: 'বুঝেছি',
       goodMorning: 'শুভ সকাল', goodAfternoon: 'শুভ দুপুর', goodEvening: 'শুভ সন্ধ্যা', goodNight: 'শুভ রাত্রি',
       saveThisPage: 'এই পেজটি সেভ করুন', saveAllTabs: 'সব খোলা ট্যাব সেভ করুন',
@@ -99,7 +99,7 @@
       dragHint: 'ড্র্যাগ করে সাজান'
     }
   };
-  global.LinkBasaI18n = {
+  global.BoardLoftI18n = {
     t: function (lang, key) {
       return (STRINGS[lang] && STRINGS[lang][key]) || STRINGS.en[key] || key;
     },

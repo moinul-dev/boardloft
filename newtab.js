@@ -1,8 +1,8 @@
-/* LinkBasa new-tab workspace */
+/* BoardLoft new-tab workspace */
 (function () {
   'use strict';
-  var C = window.LinkBasaCore;
-  var I = window.LinkBasaI18n;
+  var C = window.BoardLoftCore;
+  var I = window.BoardLoftI18n;
   var state = null;
   var activePageId = null;
   var searchSelection = 0;
@@ -91,7 +91,7 @@
     $('btnPrivacy').textContent = s.privacyBlur ? '🙈' : '👁';
     $('btnPrivacy').title = t('privacy');
     $('btnPrivacy').classList.toggle('active', !!s.privacyBlur);
-    $('btnLang').textContent = s.lang === 'bn' ? 'EN' : 'বাংলা';
+    $('btnLang').textContent = s.lang === 'bn' ? '🌐 বাংলা' : '🌐 EN';
     $('btnTheme').textContent = s.theme === 'light' ? '🌙' : '☀️';
     $('btnTheme').title = t('theme');
     $('btnTrash').textContent = '🗑' + (state.trash.length ? ' ' + state.trash.length : '');
@@ -101,7 +101,7 @@
     $('btnSettings').title = t('settings');
     $('btnAddPage').textContent = '+ ' + t('addPage');
     $('btnAddBoard').textContent = '+ ' + t('addBoard');
-    $('footerNote').textContent = 'LinkBasa · ' + t('privacyNote');
+    $('footerNote').textContent = 'BoardLoft · ' + t('privacyNote');
     if (!s.onboarded) {
       $('onboarding').classList.remove('hidden');
       $('onboardingText').textContent = t('onboarding');
@@ -136,17 +136,17 @@
         save(); render();
       });
       tab.addEventListener('dragstart', function (ev) {
-        ev.dataTransfer.setData('text/linkbasa-page', p.id);
+        ev.dataTransfer.setData('text/boardloft-page', p.id);
         ev.dataTransfer.effectAllowed = 'move';
       });
       tab.addEventListener('dragover', function (ev) {
-        if (!ev.dataTransfer.types.includes('text/linkbasa-page')) return;
+        if (!ev.dataTransfer.types.includes('text/boardloft-page')) return;
         ev.preventDefault(); tab.classList.add('drag-over');
       });
       tab.addEventListener('dragleave', function () { tab.classList.remove('drag-over'); });
       tab.addEventListener('drop', function (ev) {
         ev.preventDefault(); tab.classList.remove('drag-over');
-        var draggedId = ev.dataTransfer.getData('text/linkbasa-page');
+        var draggedId = ev.dataTransfer.getData('text/boardloft-page');
         var idx = state.pages.findIndex(function (x) { return x.id === p.id; });
         if (draggedId && C.movePage(state, draggedId, idx)) { save(); render(); }
       });
@@ -210,7 +210,7 @@
           if (ev.shiftKey) openIncognito(l); else openLink(l);
         });
         item.addEventListener('dragstart', function (ev) {
-          ev.dataTransfer.setData('text/linkbasa-link', JSON.stringify({ linkId: l.id, fromBoardId: b.id }));
+          ev.dataTransfer.setData('text/boardloft-link', JSON.stringify({ linkId: l.id, fromBoardId: b.id }));
           ev.dataTransfer.effectAllowed = 'move';
           item.classList.add('dragging');
         });
@@ -227,15 +227,15 @@
       });
       var grip = el.querySelector('.board-grip');
       grip.addEventListener('dragstart', function (ev) {
-        ev.dataTransfer.setData('text/linkbasa-board', b.id);
+        ev.dataTransfer.setData('text/boardloft-board', b.id);
         ev.dataTransfer.effectAllowed = 'move';
       });
       el.addEventListener('dragover', function (ev) {
         var types = ev.dataTransfer.types;
-        if (types.includes('text/linkbasa-link') || types.includes('text/linkbasa-board')) {
+        if (types.includes('text/boardloft-link') || types.includes('text/boardloft-board')) {
           ev.preventDefault();
           el.classList.add('drag-over');
-          if (types.includes('text/linkbasa-link')) markDropPosition(el, ev.clientY);
+          if (types.includes('text/boardloft-link')) markDropPosition(el, ev.clientY);
         }
       });
       el.addEventListener('dragleave', function (ev) {
@@ -244,8 +244,8 @@
       el.addEventListener('drop', function (ev) {
         ev.preventDefault();
         el.classList.remove('drag-over');
-        var linkData = ev.dataTransfer.getData('text/linkbasa-link');
-        var boardId = ev.dataTransfer.getData('text/linkbasa-board');
+        var linkData = ev.dataTransfer.getData('text/boardloft-link');
+        var boardId = ev.dataTransfer.getData('text/boardloft-board');
         clearDropMarks();
         if (linkData) {
           var d = JSON.parse(linkData);
@@ -574,7 +574,7 @@
     var blob = new Blob([C.exportJson(state)], { type: 'application/json' });
     var a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'linkbasa-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+    a.download = 'boardloft-backup-' + new Date().toISOString().slice(0, 10) + '.json';
     a.click();
     setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
   }
@@ -708,7 +708,7 @@
     setInterval(tickClock, 20000);
     if (location.hash === '#settings') settingsModal();
     /* Test hook (also handy for debugging in console). */
-    window.__linkbasa = {
+    window.__boardloft = {
       getState: function () { return state; },
       setState: function (s) { state = C.normalizeState(s); activePageId = state.pages[0].id; return save().then(render); },
       core: C, render: render, toast: toast
