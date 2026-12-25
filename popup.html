@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LinkBasa</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon-48.png" alt="" width="30" height="30">
+  <div>
+    <div class="name">Link<span>Basa</span></div>
+    <div class="tag" id="tagline"></div>
+  </div>
+  <button id="btnLang" class="lang-btn">বাংলা</button>
+</header>
+
+<div class="field">
+  <label id="lblTitle"></label>
+  <input type="text" id="fTitle">
+</div>
+<div class="field">
+  <label>URL</label>
+  <input type="text" id="fUrl">
+</div>
+<div class="field">
+  <label id="lblBoard"></label>
+  <select id="fBoard"></select>
+</div>
+<div class="field">
+  <label id="lblTags"></label>
+  <input type="text" id="fTags">
+</div>
+<div class="field">
+  <label id="lblNote"></label>
+  <input type="text" id="fNote">
+</div>
+
+<button id="btnSave" class="primary"></button>
+<button id="btnSaveAll" class="secondary"></button>
+<button id="btnWorkspace" class="ghost"></button>
+<div id="status"></div>
+
+<script src="core.js"></script>
+<script src="i18n.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

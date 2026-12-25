@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LinkBasa</title>
+<link rel="icon" href="icons/icon-32.png">
+<link rel="stylesheet" href="newtab.css">
+</head>
+<body>
+<div id="wallpaper"></div>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <img src="icons/icon-48.png" alt="" width="34" height="34">
+      <div>
+        <div class="brand-name">Link<span>Basa</span></div>
+        <div class="brand-tag" id="tagline"></div>
+      </div>
+    </div>
+    <div class="search-wrap">
+      <input id="search" type="text" autocomplete="off" spellcheck="false">
+      <select id="searchScope" class="scope-select"></select>
+      <label class="exact-label"><input type="checkbox" id="exactToggle"> <span id="exactText"></span></label>
+    </div>
+    <nav class="toolbar">
+      <button id="btnPrivacy" class="tool-btn" title=""></button>
+      <button id="btnLang" class="tool-btn">বাংলা</button>
+      <button id="btnTheme" class="tool-btn" title=""></button>
+      <button id="btnTrash" class="tool-btn" title=""></button>
+      <button id="btnHelp" class="tool-btn" title="">?</button>
+      <button id="btnSettings" class="tool-btn" title=""></button>
+    </nav>
+  </header>
+
+  <div id="onboarding" class="onboarding hidden">
+    <span id="onboardingText"></span>
+    <button id="btnOnboardingOk" class="primary-btn small"></button>
+  </div>
+
+  <section id="hero">
+    <div id="clock"></div>
+    <div id="greeting"></div>
+    <form id="webSearchForm" class="web-search">
+      <input id="webSearch" type="text" autocomplete="off">
+    </form>
+  </section>
+
+  <div id="searchResults" class="hidden"></div>
+
+  <div id="pagesBar">
+    <div id="pageTabs"></div>
+    <button id="btnAddPage" class="ghost-btn"></button>
+    <span class="spacer"></span>
+    <button id="btnAddBoard" class="primary-btn"></button>
+  </div>
+
+  <main id="boards"></main>
+  <footer id="footerNote"></footer>
+</div>
+
+<div id="modalBackdrop" class="hidden">
+  <div id="modal" role="dialog" aria-modal="true"></div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<input type="file" id="fileHtml" accept=".html,.htm" class="hidden">
+<input type="file" id="fileTxt" accept=".txt" class="hidden">
+<input type="file" id="fileJson" accept=".json" class="hidden">
+<input type="file" id="fileWallpaper" accept="image/*" class="hidden">
+
+<script src="core.js"></script>
+<script src="i18n.js"></script>
+<script src="newtab.js"></script>
+</body>
+</html>
